@@ -1,0 +1,18 @@
+services:
+  - type: worker
+    name: ff-auto-like-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot_main.py
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: FF_API_KEY
+        value: gst
+    disks:
+      - name: data
+        mountPath: /opt/render/project/src/data
+        sizeGB: 1
